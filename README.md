@@ -2,6 +2,8 @@
 
 A responsive weather dashboard built with HTML, CSS, and modern vanilla JavaScript. Search for a city, view current conditions and a five-day forecast, save favorite locations, use your location, and switch between Celsius and Fahrenheit.
 
+🔗 **Live Demo:** [https://ahmed62001.github.io/weather-app/](https://ahmed62001.github.io/weather-app/)
+
 ## Features
 
 - City search with geocoding

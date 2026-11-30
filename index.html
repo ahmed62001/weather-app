@@ -4,32 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A responsive weather dashboard powered by Open-Meteo." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
     <title>SkyCast Weather</title>
   </head>
   <body>
     <main class="app-shell">
       <section class="weather-card" aria-labelledby="app-title">
         <header class="topbar">
-          <div><p class="eyebrow">LIVE WEATHER DASHBOARD</p><h1 id="app-title">Sky<span>Cast</span></h1></div>
-          <button id="unit-toggle" class="unit-button" type="button" aria-label="Switch temperature unit">°C</button>
+          <div>
+            <p class="eyebrow">LIVE WEATHER DASHBOARD</p>
+            <h1 id="app-title">Sky<span>Cast</span></h1>
+          </div>
+          <button id="unit-toggle" class="unit-button" type="button" aria-label="Switch temperature unit to Fahrenheit">°C</button>
         </header>
 
         <form id="search-form" class="search-form" role="search">
           <label class="sr-only" for="city-input">Search for a city</label>
-          <input id="city-input" autocomplete="off" placeholder="Search a city..." required maxlength="80" />
+          <input id="city-input" type="search" autocomplete="off" placeholder="Search a city..." required maxlength="80" />
           <button type="submit">Search</button>
           <button id="location-button" class="location-button" type="button" title="Use my location" aria-label="Use my current location">⌖</button>
         </form>
         <p id="status" class="status" role="status" aria-live="polite">Search for a city to see the latest forecast.</p>
 
         <section id="current-weather" class="current-weather" hidden>
-          <div><p id="location-name" class="location-name"></p><p id="updated-at" class="muted"></p><div class="temperature-row"><span id="weather-icon" class="weather-icon">☀️</span><strong id="temperature">--</strong><span id="temperature-unit">°C</span></div><p id="condition" class="condition"></p></div>
-          <div class="details"><div><span>Feels like</span><b id="feels-like">--</b></div><div><span>Humidity</span><b id="humidity">--</b></div><div><span>Wind</span><b id="wind">--</b></div><div><span>Visibility</span><b id="visibility">--</b></div></div>
+          <div>
+            <p id="location-name" class="location-name"></p>
+            <p id="updated-at" class="muted"></p>
+            <div class="temperature-row">
+              <span id="weather-icon" class="weather-icon" aria-hidden="true">☀️</span>
+              <strong id="temperature">--</strong>
+              <span id="temperature-unit">°C</span>
+            </div>
+            <p id="condition" class="condition"></p>
+          </div>
+          <div class="details">
+            <div><span>Feels like</span><b id="feels-like">--</b></div>
+            <div><span>Humidity</span><b id="humidity">--</b></div>
+            <div><span>Wind</span><b id="wind">--</b></div>
+            <div><span>Visibility</span><b id="visibility">--</b></div>
+          </div>
         </section>
 
-        <section id="forecast-section" hidden><div class="section-heading"><h2>5-day forecast</h2><button id="favorite-button" class="favorite-button" type="button">☆ Save city</button></div><div id="forecast" class="forecast-grid"></div></section>
-        <section id="favorites-section" class="favorites-section" hidden><h2>Favorite cities</h2><div id="favorites" class="favorites-list"></div></section>
-        <footer>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Built by <a href="https://github.com/ahmed62001" target="_blank" rel="noreferrer">Ahmed</a></footer>
+        <section id="forecast-section" hidden>
+          <div class="section-heading">
+            <h2>5-day forecast</h2>
+            <button id="favorite-button" class="favorite-button" type="button" aria-pressed="false">☆ Save city</button>
+          </div>
+          <div id="forecast" class="forecast-grid"></div>
+        </section>
+
+        <section id="favorites-section" class="favorites-section" hidden>
+          <h2>Favorite cities</h2>
+          <div id="favorites" class="favorites-list"></div>
+        </section>
+
+        <footer>
+          Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Built by <a href="https://github.com/ahmed62001" target="_blank" rel="noopener noreferrer">Ahmed</a>
+        </footer>
       </section>
     </main>
     <script type="module" src="./script.js"></script>
